@@ -29,18 +29,18 @@ jobs:
       
       - name: Build Python package
         run: |
-          cd packages/py/eventkit
+          cd packages/py/central-event-schema
           python -m build
       
       - name: Run tests
         run: |
-          cd packages/py/eventkit
+          cd packages/py/central-event-schema
           pip install -e .
           python -m pytest tests/ || echo "No tests found"
       
       - name: Publish to PyPI
         run: |
-          cd packages/py/eventkit
+          cd packages/py/central-event-schema
           twine upload dist/*
         env:
           TWINE_USERNAME: __token__
