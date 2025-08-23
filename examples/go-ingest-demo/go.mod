@@ -4,7 +4,7 @@ go 1.25.0
 
 require (
 	github.com/kumarabd/central-event-schema/gen/go/proto v0.0.0-00010101000000-000000000000
-	github.com/kumarabd/central-event-schema/packages/go/eventkit v0.0.0-00010101000000-000000000000
+	github.com/kumarabd/central-event-schema/packages/go v0.0.0-00010101000000-000000000000
 	google.golang.org/protobuf v1.36.8
 )
 
@@ -23,6 +23,6 @@ require (
 	google.golang.org/grpc v1.74.2 // indirect
 )
 
-replace github.com/kumarabd/central-event-schema/packages/go/eventkit => ../../packages/go/eventkit
+replace github.com/kumarabd/central-event-schema/packages/go => ../../packages/go
 
 replace github.com/kumarabd/central-event-schema/gen/go/proto => ../../gen/go/proto

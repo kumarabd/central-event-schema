@@ -16,13 +16,13 @@ buf mod update
 buf generate
 
 # Go
-(cd packages/go/eventkit && go mod tidy)
+(cd packages/go && go mod tidy)
 
 # TypeScript
-(cd packages/ts/eventkit && npm i)
+(cd packages/ts && npm i)
 
 # Python
-(cd packages/py/eventkit && pip install -e .)
+(cd packages/py && pip install -e .)
 ```
 
 ## Design rules

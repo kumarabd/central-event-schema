@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"time"
 
-	eventkitv1 "github.com/kumarabd/central-event-schema/gen/go/proto/eventkit/v1"
-	ekplat "github.com/kumarabd/central-event-schema/packages/go/eventkit/platform"
+	eventkitv1 "github.com/kumarabd/central-event-schema/gen/go/proto/v1"
+	ekplat "github.com/kumarabd/central-event-schema/packages/go/platform"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 

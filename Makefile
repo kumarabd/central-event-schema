@@ -1,11 +1,11 @@
-# EventKit Monorepo Makefile
+# Central Event Schema Monorepo Makefile
 # Usage: make [target]
 
 .PHONY: help install lint test build clean generate all
 
 # Default target
 help:
-	@echo "EventKit Monorepo - Available targets:"
+	@echo "Central Event Schema Monorepo - Available targets:"
 	@echo "  install   - Install dependencies for all packages"
 	@echo "  generate  - Generate protobuf code"
 	@echo "  lint      - Run linting for all packages"
@@ -25,9 +25,15 @@ install: go-install ts-install py-install
 # Generate protobuf code
 generate:
 	@echo "Generating protobuf code..."
-	buf generate
+	@if [ -n "$$BUF_TOKEN" ]; then \
+		echo "Using authenticated buf access..."; \
+		buf generate; \
+	else \
+		echo "Warning: BUF_TOKEN not set, using unauthenticated access..."; \
+		buf generate; \
+	fi
 	@echo "Updating go.mod for generated code..."
-	cd gen/go/proto && go mod tidy
+	cd gen/go/proto/v1 && go mod init github.com/kumarabd/central-event-schema/gen/go/proto && go mod tidy; \
 
 # Lint all packages
 lint: go-lint ts-lint py-lint
@@ -172,7 +178,7 @@ ci-setup:
 	@echo "Setting up CI environment..."
 	buf mod update
 	buf generate
-	cd gen/go/proto && go mod tidy
+	cd gen/go/proto/v1 && go mod init github.com/kumarabd/central-event-schema/gen/go/proto && go mod tidy
 
 ci-test:
 	@echo "Running CI tests..."

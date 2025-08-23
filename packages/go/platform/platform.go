@@ -5,7 +5,7 @@ import (
 	"encoding/hex"
 	"strings"
 
-	eventkitv1 "github.com/kumarabd/central-event-schema/gen/go/proto/eventkit/v1"
+	eventkitv1 "github.com/kumarabd/central-event-schema/gen/go/proto"
 	"go.opentelemetry.io/collector/pdata/pcommon"
 	"go.opentelemetry.io/collector/pdata/plog"
 )

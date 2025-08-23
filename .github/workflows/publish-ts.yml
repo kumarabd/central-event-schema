@@ -26,22 +26,22 @@ jobs:
       
       - name: Install dependencies
         run: |
-          cd packages/ts/eventkit
+          cd packages/ts
           npm ci
       
       - name: Build TypeScript package
         run: |
-          cd packages/ts/eventkit
+          cd packages/ts
           npm run build
       
       - name: Run tests
         run: |
-          cd packages/ts/eventkit
+          cd packages/ts
           npm test
       
       - name: Publish to GitHub Packages
         run: |
-          cd packages/ts/eventkit
+          cd packages/ts
           npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

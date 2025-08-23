@@ -30,7 +30,7 @@ jobs:
       
       - name: Build and test Go package
         run: |
-          cd packages/go/eventkit
+          cd packages/go
           go mod tidy
           go build ./...
           go test ./...
@@ -39,7 +39,7 @@ jobs:
         env:
           GOPROXY_TOKEN: ${{ secrets.GOPROXY_TOKEN }}
         run: |
-          cd packages/go/eventkit
+          cd packages/go
           # Note: This requires setting up a Go module proxy
           # For GitHub Packages, you would use:
           # go mod edit -replace=github.com/kumarabd/central-event-schema/gen/go/proto=github.com/kumarabd/central-event-schema/gen/go/proto@${{ github.ref_name }}

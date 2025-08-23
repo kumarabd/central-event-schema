@@ -110,8 +110,8 @@ make release-prepare # Prepare for release
 ### Initial Setup
 ```bash
 # Clone the repository
-git clone https://github.com/yourorg/eventkit.git
-cd eventkit
+git clone https://github.com/yourorg.git
+cd central-event-schema
 
 # Install development tools
 make dev-setup
@@ -174,9 +174,9 @@ make py-build
 ```
 
 ### Build Artifacts
-- **Go**: Compiled binaries in `packages/go/eventkit/bin/`
-- **TypeScript**: Compiled JS in `packages/ts/eventkit/dist/`
-- **Python**: Wheel and source distributions in `packages/py/eventkit/dist/`
+- **Go**: Compiled binaries in `packages/go/bin/`
+- **TypeScript**: Compiled JS in `packages/ts/dist/`
+- **Python**: Wheel and source distributions in `packages/py/dist/`
 
 ## Publishing
 
@@ -229,20 +229,20 @@ Publishing workflows automatically trigger when tags are pushed:
 ## Configuration Files
 
 ### Go
-- `packages/go/eventkit/go.mod` - Module dependencies
-- `packages/go/eventkit/go.sum` - Dependency checksums
+- `packages/go/go.mod` - Module dependencies
+- `packages/go/go.sum` - Dependency checksums
 
 ### TypeScript
-- `packages/ts/eventkit/package.json` - Dependencies and scripts
-- `packages/ts/eventkit/tsconfig.json` - TypeScript configuration
-- `packages/ts/eventkit/.eslintrc.js` - ESLint configuration
-- `packages/ts/eventkit/jest.config.js` - Jest configuration
+- `packages/ts/package.json` - Dependencies and scripts
+- `packages/ts/tsconfig.json` - TypeScript configuration
+- `packages/ts/.eslintrc.js` - ESLint configuration
+- `packages/ts/jest.config.js` - Jest configuration
 
 ### Python
-- `packages/py/eventkit/pyproject.toml` - Package configuration
-- `packages/py/eventkit/.flake8` - flake8 configuration
+- `packages/py/pyproject.toml` - Package configuration
+- `packages/py/.flake8` - flake8 configuration
 
 ### Protobuf
 - `buf.yaml` - buf configuration
 - `buf.gen.yaml` - Code generation configuration
-- `proto/eventkit/v1/eventkit.proto` - Protocol buffer definitions
+- `proto/v1.proto` - Protocol buffer definitions

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "EventKitAttributes",
+  "title": "EventAttributes",
   "type": "object",
   "properties": {
     "event.kind":      { "type": "string", "enum": ["event","alert","signal"] },

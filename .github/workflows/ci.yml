@@ -15,19 +15,19 @@ jobs:
         uses: actions/setup-go@v5
         with: { go-version: "1.22" }
       - run: |
-          cd packages/go/eventkit
+          cd packages/go
           go mod tidy
           go build ./...
       - name: Node setup
         uses: actions/setup-node@v4
         with: { node-version: "20" }
       - run: |
-          cd packages/ts/eventkit
+          cd packages/ts
           npm i
           npm run build
       - name: Python build
         uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: |
-          cd packages/py/eventkit
+          cd packages/py
           pip install -e .

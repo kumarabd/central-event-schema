@@ -1,4 +1,4 @@
-module github.com/kumarabd/central-event-schema/packages/go/eventkit
+module github.com/kumarabd/central-event-schema/packages/go
 
 go 1.25.0
 
@@ -22,4 +22,4 @@ require (
 	google.golang.org/grpc v1.74.2 // indirect
 )
 
-replace github.com/kumarabd/central-event-schema/gen/go/proto => ./../../gen/go/proto
+replace github.com/kumarabd/central-event-schema/gen/go/proto => ./../../gen/go/proto/v1

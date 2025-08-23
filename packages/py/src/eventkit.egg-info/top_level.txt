@@ -1,1 +1,1 @@
-eventkit
+central_event_schema

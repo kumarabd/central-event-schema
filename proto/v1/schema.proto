@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-package eventkit.v1;
+package v1;
 
-option go_package = "github.com/kumarabd/central-event-schema/gen/go/eventkit/v1;eventkitv1";
+option go_package = "github.com/kumarabd/central-event-schema/gen/go/v1";
 option java_multiple_files = true;
 option java_package = "com.kumarabd.centraleventschema.v1";
 
@@ -11,13 +11,13 @@ import "opentelemetry/proto/common/v1/common.proto";
 import "opentelemetry/proto/resource/v1/resource.proto";
 import "opentelemetry/proto/logs/v1/logs.proto";
 
-message EventKitLogs {
+message Logs {
   opentelemetry.proto.resource.v1.Resource resource = 1;
-  repeated EventKitLogRecord records = 2;
+  repeated LogRecord records = 2;
   string spec_version = 3;
 }
 
-message EventKitLogRecord {
+message LogRecord {
   opentelemetry.proto.logs.v1.LogRecord otlp = 1;
   Platform platform = 2;
   EcsCore ecs = 3;
