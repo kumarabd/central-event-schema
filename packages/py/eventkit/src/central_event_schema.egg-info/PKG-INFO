@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: central-event-schema
+Version: 0.1.0
+Summary: OTLP + ECS + CES v1 (platform) hybrid SDK (Python)
+Author-email: Kumar Abd <eng@kumarabd.com>
+Project-URL: Homepage, https://github.com/kumarabd/central-event-schema
+Requires-Python: >=3.9
+Requires-Dist: protobuf>=4.25.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0.0; extra == "dev"
+Requires-Dist: flake8>=6.0.0; extra == "dev"
+Requires-Dist: black>=23.0.0; extra == "dev"

@@ -1,0 +1,8 @@
+pyproject.toml
+src/central_event_schema/platform.py
+src/central_event_schema.egg-info/PKG-INFO
+src/central_event_schema.egg-info/SOURCES.txt
+src/central_event_schema.egg-info/dependency_links.txt
+src/central_event_schema.egg-info/requires.txt
+src/central_event_schema.egg-info/top_level.txt
+tests/test_platform.py
