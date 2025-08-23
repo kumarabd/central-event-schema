@@ -33,7 +33,7 @@ generate:
 		buf generate; \
 	fi
 	@echo "Updating go.mod for generated code..."
-	cd gen/go/proto/v1 && go mod tidy
+	cd gen/go/proto/v1 && go mod init github.com/kumarabd/central-event-schema/gen/go/proto && go mod tidy
 
 # Lint all packages
 lint: go-lint ts-lint py-lint
@@ -57,7 +57,7 @@ clean:
 	find . -name "__pycache__" -type d -exec rm -rf {} + 2>/dev/null || true
 
 # Run everything
-all: install generate lint test build
+all: generate install lint test build
 
 # Go targets
 go-install:

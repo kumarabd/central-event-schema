@@ -24,7 +24,7 @@ jobs:
       
       - name: Create go.mod for generated code
         run: |
-          cd gen/go/proto
+          cd gen/go/proto/v1
           go mod init github.com/kumarabd/central-event-schema/gen/go/proto
           go mod tidy
       
