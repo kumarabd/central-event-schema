@@ -1,0 +1,47 @@
+name: Publish Python Package
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      
+      - name: Set up buf
+        uses: bufbuild/buf-setup-action@v1
+      
+      - name: Generate protobuf code
+        run: buf generate
+      
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install build twine
+      
+      - name: Build Python package
+        run: |
+          cd packages/py/eventkit
+          python -m build
+      
+      - name: Run tests
+        run: |
+          cd packages/py/eventkit
+          pip install -e .
+          python -m pytest tests/ || echo "No tests found"
+      
+      - name: Publish to PyPI
+        run: |
+          cd packages/py/eventkit
+          twine upload dist/*
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}

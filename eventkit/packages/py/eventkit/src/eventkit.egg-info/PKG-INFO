@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: eventkit
+Version: 0.1.0
+Summary: OTLP + ECS + CES v1 (platform) hybrid SDK (Python)
+Author-email: Your Org <eng@yourorg.com>
+Project-URL: Homepage, https://github.com/yourorg/eventkit
+Requires-Python: >=3.9
+Requires-Dist: protobuf>=4.25.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0.0; extra == "dev"
+Requires-Dist: flake8>=6.0.0; extra == "dev"
+Requires-Dist: black>=23.0.0; extra == "dev"

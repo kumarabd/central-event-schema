@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EventKitAttributes",
+  "type": "object",
+  "properties": {
+    "event.kind":      { "type": "string", "enum": ["event","alert","signal"] },
+    "event.category":  { "type": "string" },
+    "event.type":      { "type": "string" },
+    "event.action":    { "type": "string" },
+    "event.outcome":   { "type": "string", "enum": ["success","failure","unknown"] },
+    "user.name":       { "type": "string" },
+    "kubernetes.pod.name": { "type": "string" },
+    "platform.tenant_id":  { "type": "string" },
+    "platform.event_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "platform.origin.provider_event_id": { "type": "string" },
+    "platform.origin.original_ts": { "type": "string", "format": "date-time" },
+    "platform.origin.source": { "type": "string" }
+  },
+  "required": [
+    "event.kind",
+    "event.category",
+    "platform.tenant_id",
+    "platform.event_hash",
+    "platform.origin.provider_event_id",
+    "platform.origin.original_ts",
+    "platform.origin.source"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,14 @@
+# general
+.DS_Store
+node_modules
+dist
+build
+.venv
+__pycache__/
+*.pyc
+
+# buf/proto
+gen/
+
+# go
+bin/

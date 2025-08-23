@@ -1,0 +1,13 @@
+name: release-draft
+on:
+  push:
+    tags:
+      - "v*.*.*"
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: softprops/action-gh-release@v2
+        with:
+          draft: true

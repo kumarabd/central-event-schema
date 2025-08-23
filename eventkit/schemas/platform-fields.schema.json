@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PlatformFields",
+  "type": "object",
+  "properties": {
+    "platform.tenant_id":  { "type": "string" },
+    "platform.event_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "platform.origin.source": { "type": "string" },
+    "platform.origin.provider_event_id": { "type": "string" },
+    "platform.origin.original_ts": { "type": "string", "format": "date-time" },
+    "platform.origin.collected_at": { "type": "string", "format": "date-time" },
+    "platform.origin.backfill": { "type": "boolean" }
+  },
+  "required": [
+    "platform.tenant_id",
+    "platform.event_hash",
+    "platform.origin.source",
+    "platform.origin.provider_event_id",
+    "platform.origin.original_ts"
+  ],
+  "additionalProperties": true
+}

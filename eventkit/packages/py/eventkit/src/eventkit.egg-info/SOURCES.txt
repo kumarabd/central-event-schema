@@ -1,0 +1,8 @@
+pyproject.toml
+src/eventkit/platform.py
+src/eventkit.egg-info/PKG-INFO
+src/eventkit.egg-info/SOURCES.txt
+src/eventkit.egg-info/dependency_links.txt
+src/eventkit.egg-info/requires.txt
+src/eventkit.egg-info/top_level.txt
+tests/test_platform.py
