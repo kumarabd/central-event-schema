@@ -22,4 +22,4 @@ require (
 	google.golang.org/grpc v1.74.2 // indirect
 )
 
-replace github.com/kumarabd/central-event-schema/gen/go/proto => ./../../gen/go/proto/v1
+replace github.com/kumarabd/central-event-schema/gen/go/proto => ../../gen/go/proto/v1

@@ -29,19 +29,22 @@ jobs:
       
       - name: Build Python package
         run: |
-          cd packages/py/central-event-schema
+          cd packages/py
           python -m build
       
       - name: Run tests
         run: |
-          cd packages/py/central-event-schema
+          cd packages/py
           pip install -e .
           python -m pytest tests/ || echo "No tests found"
       
       - name: Publish to PyPI
         run: |
-          cd packages/py/central-event-schema
-          twine upload dist/*
+          cd packages/py
+          # Test upload first
+          twine check dist/*
+          # Upload to PyPI
+          twine upload --verbose dist/*
         env:
           TWINE_USERNAME: __token__
           TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}

@@ -33,7 +33,7 @@ generate:
 		buf generate; \
 	fi
 	@echo "Updating go.mod for generated code..."
-	cd gen/go/proto/v1 && go mod init github.com/kumarabd/central-event-schema/gen/go/proto && go mod tidy; \
+	cd gen/go/proto/v1 && go mod tidy
 
 # Lint all packages
 lint: go-lint ts-lint py-lint

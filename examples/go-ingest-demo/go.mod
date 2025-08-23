@@ -25,4 +25,4 @@ require (
 
 replace github.com/kumarabd/central-event-schema/packages/go => ../../packages/go
 
-replace github.com/kumarabd/central-event-schema/gen/go/proto => ../../gen/go/proto
+replace github.com/kumarabd/central-event-schema/gen/go/proto => ../../gen/go/proto/v1
