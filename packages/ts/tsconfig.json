@@ -12,7 +12,7 @@
     "resolveJsonModule": true,
     "baseUrl": ".",
     "paths": {
-      "eventkit/*": ["../../../gen/ts/*"]
+      "eventkit/*": ["../../gen/ts/*"]
     },
     "types": ["jest", "node"]
   },

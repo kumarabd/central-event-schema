@@ -41,12 +41,12 @@ build: go-build ts-build py-build
 # Clean build artifacts
 clean:
 	@echo "Cleaning build artifacts..."
-	rm -rf packages/go/eventkit/bin/
-	rm -rf packages/ts/eventkit/dist/
-	rm -rf packages/ts/eventkit/node_modules/
-	rm -rf packages/py/eventkit/dist/
-	rm -rf packages/py/eventkit/build/
-	rm -rf packages/py/eventkit/*.egg-info/
+	rm -rf packages/go/bin/
+	rm -rf packages/ts/dist/
+	rm -rf packages/ts/node_modules/
+	rm -rf packages/py/dist/
+	rm -rf packages/py/build/
+	rm -rf packages/py/*.egg-info/
 	find . -name "*.pyc" -delete
 	find . -name "__pycache__" -type d -exec rm -rf {} + 2>/dev/null || true
 
@@ -56,12 +56,12 @@ all: install generate lint test build
 # Go targets
 go-install:
 	@echo "Installing Go dependencies..."
-	cd packages/go/eventkit && go mod tidy
+	cd packages/go && go mod tidy
 
 go-lint:
 	@echo "Linting Go code..."
 	@if command -v golangci-lint >/dev/null 2>&1; then \
-		cd packages/go/eventkit && golangci-lint run; \
+		cd packages/go && golangci-lint run; \
 	else \
 		echo "golangci-lint not found. Install with: go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest"; \
 		echo "Skipping Go linting..."; \
@@ -69,23 +69,23 @@ go-lint:
 
 go-test:
 	@echo "Testing Go code..."
-	cd packages/go/eventkit && go test -v ./...
+	cd packages/go && go test -v ./...
 	cd examples/go-ingest-demo && go test -v ./... 2>/dev/null || echo "No tests in example"
 
 go-build:
 	@echo "Building Go code..."
-	cd packages/go/eventkit && go build ./...
+	cd packages/go && go build ./...
 	cd examples/go-ingest-demo && go build -o bin/example main.go
 
 # TypeScript targets
 ts-install:
 	@echo "Installing TypeScript dependencies..."
-	cd packages/ts/eventkit && npm install
+	cd packages/ts && npm install
 
 ts-lint:
 	@echo "Linting TypeScript code..."
-	@if [ -f packages/ts/eventkit/node_modules/.bin/eslint ]; then \
-		cd packages/ts/eventkit && npm run lint; \
+	@if [ -f packages/ts/node_modules/.bin/eslint ]; then \
+		cd packages/ts && npm run lint; \
 	else \
 		echo "ESLint not found. Add to package.json devDependencies and configure."; \
 		echo "Skipping TypeScript linting..."; \
@@ -93,8 +93,8 @@ ts-lint:
 
 ts-test:
 	@echo "Testing TypeScript code..."
-	@if [ -f packages/ts/eventkit/node_modules/.bin/jest ]; then \
-		cd packages/ts/eventkit && npm test; \
+	@if [ -f packages/ts/node_modules/.bin/jest ]; then \
+		cd packages/ts && npm test; \
 	else \
 		echo "Jest not found. Add to package.json devDependencies and configure."; \
 		echo "Skipping TypeScript testing..."; \
@@ -102,23 +102,23 @@ ts-test:
 
 ts-build:
 	@echo "Building TypeScript code..."
-	cd packages/ts/eventkit && npm run build
+	cd packages/ts && npm run build
 
 # Python targets
 py-install:
 	@echo "Installing Python dependencies..."
-	cd packages/py/eventkit && pip install -e .
+	cd packages/py && pip install -e .
 
 py-lint:
 	@echo "Linting Python code..."
 	@if command -v flake8 >/dev/null 2>&1; then \
-		cd packages/py/eventkit && flake8 src/; \
+		cd packages/py && flake8 src/; \
 	else \
 		echo "flake8 not found. Install with: pip install flake8"; \
 		echo "Skipping Python linting..."; \
 	fi
 	@if command -v black >/dev/null 2>&1; then \
-		cd packages/py/eventkit && black --check src/; \
+		cd packages/py && black --check src/; \
 	else \
 		echo "black not found. Install with: pip install black"; \
 		echo "Skipping Python formatting check..."; \
@@ -127,7 +127,7 @@ py-lint:
 py-test:
 	@echo "Testing Python code..."
 	@if command -v pytest >/dev/null 2>&1; then \
-		cd packages/py/eventkit && python -m pytest tests/ -v; \
+		cd packages/py && python -m pytest tests/ -v; \
 	else \
 		echo "pytest not found. Install with: pip install pytest"; \
 		echo "Skipping Python testing..."; \
@@ -135,7 +135,7 @@ py-test:
 
 py-build:
 	@echo "Building Python package..."
-	cd packages/py/eventkit && python -m build
+	cd packages/py && python -m build
 
 # Development helpers
 dev-setup:
@@ -190,7 +190,7 @@ release-prepare:
 docker-build:
 	@echo "Building Docker images..."
 	@if [ -f Dockerfile ]; then \
-		docker build -t eventkit:latest .; \
+		docker build -t central-event-schema:latest .; \
 	else \
 		echo "Dockerfile not found"; \
 	fi
@@ -200,7 +200,7 @@ docs-generate:
 	@echo "Generating documentation..."
 	@if command -v godoc >/dev/null 2>&1; then \
 		echo "Go documentation available at http://localhost:6060"; \
-		cd packages/go/eventkit && godoc -http=:6060; \
+		cd packages/go && godoc -http=:6060; \
 	else \
 		echo "godoc not found. Install with: go install golang.org/x/tools/cmd/godoc@latest"; \
 	fi
